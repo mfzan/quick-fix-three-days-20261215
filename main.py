@@ -24,6 +24,12 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 MAX_CHARS = 280
 
 
+def describe(text: str) -> str:
+    """One-line summary of the status, for local debugging only."""
+    words = text.split()
+    return f"{len(words)} words, {len(text)} chars, still 90% done"
+
+
 def validate(text: str) -> str:
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
