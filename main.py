@@ -8,10 +8,16 @@ running.
 
 import os
 
-TEXT = (
-    "Status: the 'quick fix' is now a three-day rewrite — great news, "
-    "we're 90% done for the fourth day running!"
-)
+SETUP = "Status: the 'quick fix' is now a three-day rewrite — great news, "
+TWIST = "we're 90% done for the fourth day running!"
+
+
+def build_entry() -> str:
+    """Assemble the status line: cheerful, oblivious, 90% done."""
+    return SETUP + TWIST
+
+
+TEXT = build_entry()
 
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
